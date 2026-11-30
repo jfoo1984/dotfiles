@@ -15,7 +15,7 @@ Pattern:
 docker exec -w /workspace/<subpath> <container_name> <command>
 ```
 
-The container's `$GOPATH/pkg/mod`, `node_modules`, etc. are separate from the host's — so the first run in the container may download modules. Subsequent runs are cached and usually as fast as (or faster than) host-with-sourced-zsh.
+Language caches like `$GOPATH/pkg/mod` are usually a separate container volume, so the first run in the container may download modules (subsequent runs are cached and usually as fast as, or faster than, host-with-sourced-zsh). Don't assume `node_modules` is separate, though — if the container bind-mounts the whole repo, `node_modules` is shared with the host, so rebuilding the container won't refresh it; run the package-manager install (e.g. `bun install` / `make setup`) against that directory instead.
 
 ### Fallback: source ~/.zshrc when no container is available
 
@@ -77,8 +77,11 @@ This is needed because:
 
 ### Comments
 
-Prefer brief, plain-language comments. Multi-paragraph code comments are
-usually over-commenting; aim for 1-3 lines.
+Default to code that reads without comments — clear names and structure
+over explanation. Comment only when something isn't obvious from the code
+itself. When a comment is needed, keep it brief and plain-language;
+multi-paragraph blocks are hard to read and usually over-commenting, aim
+for 1-3 lines.
 
 - No plan-doc / ticket / PR references inside code — the plan rots, the
   code reader doesn't have it open. Explain the *what* and *why* directly.
