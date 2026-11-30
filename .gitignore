@@ -21,3 +21,7 @@ Sublime/Packages/User/Package Control.last-run
 
 # Per-machine kitty startup layout (see dev_startup.session.example)
 .config/kitty/dev_startup.session
+
+# Machine-local shell config (company-specific / secrets)
+shell_scripts/extras.sh
+shell_scripts/apitokens.sh
