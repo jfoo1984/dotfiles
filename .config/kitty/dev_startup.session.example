@@ -1,0 +1,17 @@
+# Copy to dev_startup.session (gitignored) and edit per machine.
+# kitty.conf loads dev_startup.session via `startup_session`.
+
+# First OS window
+new_tab project
+cd ~/your-project
+launch --title "claude 1"
+
+new_tab console
+cd ~/your-project
+launch --title "console"
+
+# Second OS window
+new_os_window
+new_tab dotfiles
+cd ~/dotfiles
+launch --title "dotfiles"

@@ -18,3 +18,6 @@ Thumbs.db
 # Sublime Cache
 Sublime/Packages/User/Package\ Control.cache/
 Sublime/Packages/User/Package Control.last-run
+
+# Per-machine kitty startup layout (see dev_startup.session.example)
+.config/kitty/dev_startup.session
