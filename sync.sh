@@ -2,7 +2,20 @@
 cd "$(dirname "$0")"
 git pull
 
-excluded_dirs=(".git/" ".DS_Store" "sync.sh" "README.md" "homebrew/" "Brewfile" "itermColors/" ".ruby-lsp" "claude-agent-prompts/")
+excluded_dirs=(".git/" ".DS_Store" "sync.sh" "README.md" "homebrew/" "Brewfile" "itermColors/" ".ruby-lsp" "claude-agent-prompts/" "/linux/")
+
+# Linux (e.g. the dev VM) is not a full desktop setup. Skip the macOS-only
+# files, and skip the files that hold per-machine state: ~/.gitconfig keeps
+# the VM's own credential helper (it gets the shared git settings through
+# git's include.path, see linux/install.sh), and ~/.claude is a work profile.
+if [ "$(uname -s)" = "Linux" ]; then
+  excluded_dirs+=(
+    "/.gitconfig" "/.claude/" "/.asdfrc"
+    "/com.googlecode.iterm2.plist" "/iterm2_config/" "/Tomorrow-Night.terminal"
+    "/.config/kitty/" "/.config/opencode/"
+    "/.local/bin/tailscale" "/.local/bin/shell-secrets"
+  )
+fi
 
 # build base rsync command with arguments
 rsync_command_args=(rsync)

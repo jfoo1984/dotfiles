@@ -59,16 +59,30 @@ plugins=(
   virtualenvwrapper
 )
 
+# The macOS toolchain (Homebrew, asdf, Ruby/Rails, conda, virtualenvwrapper) is
+# absent on Linux, where mise provides the tools. Drop those plugins there.
+if [[ "$OSTYPE" != darwin* ]]; then
+  plugins=(${plugins:#(brew|asdf|bundler|conda|rails|ruby|virtualenv|virtualenvwrapper)})
+fi
+
+# mise puts its tools (bat, eza, fd, fzf, zoxide, starship, hx, ...) on PATH. It
+# has to run before oh-my-zsh, whose fzf, eza, zoxide and starship plugins
+# look for those commands while they load.
+command -v mise >/dev/null 2>&1 && eval "$(mise activate zsh)"
+
 # Partial word acceptance of autosuggestion (zsh-vi-mode resets bindings, so use its hook)
 zvm_after_init_commands+=('bindkey "\e[1;3C" forward-word')  # Option+Right
 
 source $ZSH/oh-my-zsh.sh
 
 # autoenv - mainly used to automatically activate and deactivate python virtual environments
-source $(brew --prefix autoenv)/activate.sh
+command -v brew >/dev/null 2>&1 && source $(brew --prefix autoenv)/activate.sh
 
-# Set language environment
-export LANG=en_US.UTF-8
+# Set language environment. A Linux box may not have en_US generated, and a
+# missing locale makes child shells fall back to plain C and mangle UTF-8.
+if [[ "$OSTYPE" == darwin* ]] || locale -a 2>/dev/null | grep -qi '^en_US\.utf-\{0,1\}8$'; then
+  export LANG=en_US.UTF-8
+fi
 
 # region history config
 # Save the history in your home directory as .zsh_history
